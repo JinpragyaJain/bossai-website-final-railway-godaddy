@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    $FLUTTER_BASE_HREF is replaced by `flutter build web --base-href /path/`.
+    Leave it as is when the site is served from the domain root.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>BossAi | Intelligent Data &amp; AI Offerings for Life Sciences</title>
+  <meta name="description" content="BossAi provides intelligent data and AI offerings for life sciences: Pharma Master Data Management, Clinical Data Management and Cell &amp; Gene Therapy orchestration, plus dedicated offshore engineering teams in India.">
+  <meta name="theme-color" content="#10172F">
+
+  <!-- Social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BossAi | Intelligent Data &amp; AI Offerings for Life Sciences">
+  <meta property="og:description" content="Accelerating trusted data governance, clinical trial velocity, and personalized vein-to-vein therapy orchestration.">
+
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <!-- Speed: open the connection to the CanvasKit CDN early, and start the
+       first hero picture (the largest thing on the first screen) while the
+       app code is still downloading. Flutter fetches the same URL in the same
+       mode, so the browser reuses this download. -->
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preload" href="assets/assets/images/hero_s1.webp" as="fetch" type="image/webp" crossorigin="anonymous">
+  <!-- The six text fonts (293 KB, about 129 KB with Brotli) are needed for the
+       first frame; start them now instead of after the engine boots. -->
+  <link rel="preload" href="assets/assets/fonts/Inter-Regular.ttf" as="fetch" type="font/ttf" crossorigin="anonymous">
+  <link rel="preload" href="assets/assets/fonts/Inter-Medium.ttf" as="fetch" type="font/ttf" crossorigin="anonymous">
+  <link rel="preload" href="assets/assets/fonts/Inter-SemiBold.ttf" as="fetch" type="font/ttf" crossorigin="anonymous">
+  <link rel="preload" href="assets/assets/fonts/Inter-Bold.ttf" as="fetch" type="font/ttf" crossorigin="anonymous">
+  <link rel="preload" href="assets/assets/fonts/PlusJakartaSans-Bold.ttf" as="fetch" type="font/ttf" crossorigin="anonymous">
+  <link rel="preload" href="assets/assets/fonts/PlusJakartaSans-ExtraBold.ttf" as="fetch" type="font/ttf" crossorigin="anonymous">
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    /* The first screen is the dark hero, so the page starts in the hero's
+       colour: no white flash before the app draws. */
+    html, body { margin: 0; background: #10172F; }
+    .boot { position: fixed; inset: 0; display: grid; place-items: center; font: 500 15px system-ui, sans-serif; color: #B4B9DC; }
+  </style>
+</head>
+<body>
+  <div class="boot" id="boot" aria-hidden="true">Loading BossAi…</div>
+  <noscript>This site needs JavaScript. Please enable it, or email HR@bossaitech.com.</noscript>
+  <script>
+    // Remove the loading note once Flutter has drawn its first frame.
+    window.addEventListener('flutter-first-frame', function () {
+      var b = document.getElementById('boot'); if (b) b.remove();
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

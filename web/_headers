@@ -1,0 +1,50 @@
+# Netlify headers. Files in web/ are copied into build/web, so this file is
+# deployed automatically with every `flutter build web`.
+#
+# Flutter does not put content hashes in these file names (the
+# --web-content-hash option cannot be combined with the site's deferred
+# imports), so nothing is marked "immutable".
+
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# The page, the loader and the app code: re-checked on every visit (a small
+# 304 when nothing changed), so a new deploy shows up at once.
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/flutter_bootstrap.js
+  Cache-Control: no-cache
+/flutter.js
+  Cache-Control: no-cache
+/main.dart.js
+  Cache-Control: no-cache
+/main.dart.mjs
+  Cache-Control: no-cache
+/main.dart.wasm
+  Cache-Control: no-cache
+/main.dart.js_*
+  Cache-Control: no-cache
+/version.json
+  Cache-Control: no-cache
+/manifest.json
+  Cache-Control: no-cache
+/flutter_service_worker.js
+  Cache-Control: no-cache
+
+# Pictures, fonts and asset manifests: served from cache for a day, then
+# refreshed in the background for up to a week.
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Engine files (used only if the CanvasKit CDN is turned off) and icons.
+/canvaskit/*
+  Cache-Control: public, max-age=604800
+/icons/*
+  Cache-Control: public, max-age=604800
+/favicon.png
+  Cache-Control: public, max-age=604800

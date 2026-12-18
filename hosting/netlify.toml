@@ -1,0 +1,19 @@
+# Netlify. Headers live in web/_headers, which Flutter copies into build/web,
+# so they work for drag-and-drop, `netlify deploy` and Git deploys alike.
+#
+# Netlify's build image has no Flutter SDK, so build locally (or in CI) and
+# deploy the output:
+#   ./tool/build_web.sh
+#   netlify deploy --prod --dir build/web
+#
+# Netlify compresses text responses with Brotli or gzip on its CDN
+# automatically; check with:
+#   curl -sI -H "Accept-Encoding: br" https://YOUR-SITE/main.dart.js | grep -i content-encoding
+[build]
+  publish = "build/web"
+
+# Single-page site: any unknown path serves the app.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,56 @@
+name: bossai_site
+description: BossAi Tech website (Flutter web). Home, Domains, Capabilities, About, Resources and Contact.
+publish_to: none
+version: 0.2.0
+
+environment:
+  # Color.withValues needs Dart 3.6+. package:material_ui sets its own
+  # minimum Flutter version, so pub picks the release that matches your SDK.
+  sdk: ">=3.6.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.0.0   # Material widgets, moved out of the Flutter SDK
+  url_launcher: ^6.3.0
+  flutter_map: ^7.0.2   # live satellite map on the Contact page
+  latlong2: ^0.9.1      # coordinates for flutter_map
+  http: ^1.2.2          # contact form, once contactEndpoint is set
+
+dev_dependencies:
+  # The "flutter_lints" package below contains a set of recommended lints to
+  # encourage good coding practices. The lint set provided by the package is
+  # activated in the `analysis_options.yaml` file located at the root of your
+  # package. See that file for information about deactivating specific lint
+  # rules and activating additional ones.
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    # Licences for the bundled fonts below (SIL Open Font License).
+    - assets/fonts/OFL-Inter.txt
+    - assets/fonts/OFL-PlusJakartaSans.txt
+
+  # Inter and Plus Jakarta Sans, the only weights the site uses, subset to
+  # Latin, punctuation and arrows with the default OpenType features. Declared
+  # here (not loaded by the google_fonts package) so Flutter downloads them
+  # with the app before the first frame: no package code, no font swap.
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-Bold.ttf
+          weight: 700
+    - family: PlusJakartaSans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/PlusJakartaSans-ExtraBold.ttf
+          weight: 800
